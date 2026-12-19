@@ -15,7 +15,7 @@ def _fmt(v, digits: int) -> str:
         return f"{int(v):,}" if abs(int(v)) >= 10000 else str(int(v))
     if isinstance(v, (float, np.floating)):
         if np.isnan(v):
-            return "NaN"
+            return "–"
         if float(v).is_integer() and abs(v) < 1e12:
             return str(int(v))
         return f"{v:.{digits}f}"
