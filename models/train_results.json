@@ -1,0 +1,58 @@
+{
+  "champion": "XGBoost (RandomizedSearchCV)",
+  "v1": "Logistic regression",
+  "risk_threshold": 0.2,
+  "champion_test_at_threshold": {
+    "precision": 0.3669724770642202,
+    "recall": 0.47058823529411764,
+    "f1": 0.41237113402061853,
+    "roc_auc": 0.7906375976964213,
+    "pr_auc": 0.47673787883173224
+  },
+  "champion_test_at_0.5": {
+    "precision": 0.9444444444444444,
+    "recall": 0.2,
+    "f1": 0.3300970873786408,
+    "roc_auc": 0.7906375976964213,
+    "pr_auc": 0.47673787883173224
+  },
+  "fairness": [
+    {
+      "group": "Metro",
+      "test orders": 634.0,
+      "actual refunds": 67.0,
+      "predicted risky": 77.0,
+      "share predicted risky": 0.12145110410094637,
+      "recall (TPR)": 0.44776119402985076,
+      "precision": 0.38961038961038963,
+      "FPR": 0.08289241622574955
+    },
+    {
+      "group": "Tier-2",
+      "test orders": 166.0,
+      "actual refunds": 18.0,
+      "predicted risky": 32.0,
+      "share predicted risky": 0.1927710843373494,
+      "recall (TPR)": 0.5555555555555556,
+      "precision": 0.3125,
+      "FPR": 0.14864864864864866
+    },
+    {
+      "group": "absolute gap",
+      "test orders": NaN,
+      "actual refunds": NaN,
+      "predicted risky": NaN,
+      "share predicted risky": 0.07131998023640304,
+      "recall (TPR)": 0.10779436152570482,
+      "precision": 0.07711038961038963,
+      "FPR": 0.0657562324228991
+    }
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.10.0",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
