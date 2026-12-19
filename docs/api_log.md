@@ -11,28 +11,28 @@ From the repository root (localhost only, nothing is deployed):
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-The server was ready after 10.5 s (it warms up the refund model, the ticket classifier, the embedding model
+The server was ready after 6.3 s (it warms up the refund model, the ticket classifier, the embedding model
 and the agent at start-up). Interactive docs: `/docs` on the same host and port. Server log lines:
 
 ```text
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:33102 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /predict-risk HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /predict-risk HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /predict-risk HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /predict-risk HTTP/1.1" 422 Unprocessable Content
-INFO:     127.0.0.1:33110 - "POST /triage HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /triage HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /triage HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /triage HTTP/1.1" 422 Unprocessable Content
-INFO:     127.0.0.1:33110 - "POST /ask HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /ask HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /ask HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /ask HTTP/1.1" 200 OK
-INFO:     127.0.0.1:33110 - "POST /ask HTTP/1.1" 422 Unprocessable Content
-INFO:     127.0.0.1:33110 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54518 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /predict-risk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /predict-risk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /predict-risk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /predict-risk HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:54528 - "POST /triage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /triage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /triage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /triage HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:54528 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54528 - "POST /ask HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:54528 - "GET /health HTTP/1.1" 200 OK
 ```
 
 Times below: *client round trip* measured with `time.perf_counter()` around each `httpx` call, and *server processing*
@@ -42,23 +42,23 @@ from the `X-Process-Time-Ms` header that the app's middleware adds.
 
 | endpoint | case | HTTP | client ms | server ms |
 |---|---|---|---|---|
-| POST /predict-risk | 1 | 200 | 74.1 | 71.9 |
-| POST /predict-risk | 2 | 200 | 21.5 | 19.9 |
-| POST /predict-risk | 3 | 200 | 62.1 | 58.9 |
-| POST /predict-risk | 4 | 422 | 2.7 | 1.2 |
-| POST /triage | 1 | 200 | 14.5 | 13.2 |
-| POST /triage | 2 | 200 | 14.4 | 13.1 |
-| POST /triage | 3 | 200 | 14.5 | 13.1 |
-| POST /triage | 4 | 422 | 2.1 | 0.6 |
-| POST /ask | 1 | 200 | 68.0 | 66.6 |
-| POST /ask | 2 | 200 | 51.9 | 50.2 |
-| POST /ask | 3 | 200 | 54.0 | 52.0 |
-| POST /ask | 4 | 200 | 24.0 | 22.1 |
-| POST /ask | 5 | 422 | 2.3 | 0.7 |
+| POST /predict-risk | 1 | 200 | 56.5 | 54.6 |
+| POST /predict-risk | 2 | 200 | 26.0 | 24.2 |
+| POST /predict-risk | 3 | 200 | 80.2 | 78.3 |
+| POST /predict-risk | 4 | 422 | 2.6 | 1.1 |
+| POST /triage | 1 | 200 | 21.3 | 19.9 |
+| POST /triage | 2 | 200 | 17.8 | 16.4 |
+| POST /triage | 3 | 200 | 16.1 | 14.6 |
+| POST /triage | 4 | 422 | 1.9 | 0.6 |
+| POST /ask | 1 | 200 | 79.5 | 78.0 |
+| POST /ask | 2 | 200 | 46.4 | 44.8 |
+| POST /ask | 3 | 200 | 56.9 | 55.2 |
+| POST /ask | 4 | 200 | 28.3 | 26.7 |
+| POST /ask | 5 | 422 | 2.1 | 0.5 |
 
 ## GET /health
 
-**GET /health** → HTTP 200, client round trip **2.7 ms** (server processing 0.9 ms)
+**GET /health** → HTTP 200, client round trip **2.9 ms** (server processing 0.9 ms)
 
 Request:
 
@@ -84,7 +84,7 @@ unseen customer `C9999` with missing rating and age: the API fills them with the
 `is_high_value_order` from the saved IQR fence and assigns the segment with the saved K-Means model. Case 4 is
 **invalid** (missing `customer_id`, unknown `payment_mode`, `items_count` 0) and is rejected with HTTP 422.
 
-**POST /predict-risk** → HTTP 200, client round trip **74.1 ms** (server processing 71.9 ms)
+**POST /predict-risk** → HTTP 200, client round trip **56.5 ms** (server processing 54.6 ms)
 
 Request:
 
@@ -125,7 +125,7 @@ Response:
   "model_version": "v2"
 }
 ```
-**POST /predict-risk** → HTTP 200, client round trip **21.5 ms** (server processing 19.9 ms)
+**POST /predict-risk** → HTTP 200, client round trip **26.0 ms** (server processing 24.2 ms)
 
 Request:
 
@@ -166,7 +166,7 @@ Response:
   "model_version": "v2"
 }
 ```
-**POST /predict-risk** → HTTP 200, client round trip **62.1 ms** (server processing 58.9 ms)
+**POST /predict-risk** → HTTP 200, client round trip **80.2 ms** (server processing 78.3 ms)
 
 Request:
 
@@ -206,7 +206,7 @@ Response:
   "model_version": "v2"
 }
 ```
-**POST /predict-risk** → HTTP 422, client round trip **2.7 ms** (server processing 1.2 ms)
+**POST /predict-risk** → HTTP 422, client round trip **2.6 ms** (server processing 1.1 ms)
 
 Request:
 
@@ -302,7 +302,7 @@ Response:
 
 Cases 1-3 are valid; case 4 is **invalid** (blank text) and is rejected with HTTP 422.
 
-**POST /triage** → HTTP 200, client round trip **14.5 ms** (server processing 13.2 ms)
+**POST /triage** → HTTP 200, client round trip **21.3 ms** (server processing 19.9 ms)
 
 Request:
 
@@ -320,7 +320,7 @@ Response:
   "confidence": 0.9835
 }
 ```
-**POST /triage** → HTTP 200, client round trip **14.4 ms** (server processing 13.1 ms)
+**POST /triage** → HTTP 200, client round trip **17.8 ms** (server processing 16.4 ms)
 
 Request:
 
@@ -338,7 +338,7 @@ Response:
   "confidence": 0.9324
 }
 ```
-**POST /triage** → HTTP 200, client round trip **14.5 ms** (server processing 13.1 ms)
+**POST /triage** → HTTP 200, client round trip **16.1 ms** (server processing 14.6 ms)
 
 Request:
 
@@ -356,7 +356,7 @@ Response:
   "confidence": 0.9893
 }
 ```
-**POST /triage** → HTTP 422, client round trip **2.1 ms** (server processing 0.6 ms)
+**POST /triage** → HTTP 422, client round trip **1.9 ms** (server processing 0.6 ms)
 
 Request:
 
@@ -393,7 +393,7 @@ Cases 1-3 share `session_id = demo-1`, so the agent remembers the order from cas
 compensation without an ID. Case 4 is a valid payload with a malformed order ID: the agent refuses politely with no
 tool call. Case 5 is an **invalid payload** (no `session_id`) and is rejected with HTTP 422.
 
-**POST /ask** → HTTP 200, client round trip **68.0 ms** (server processing 66.6 ms)
+**POST /ask** → HTTP 200, client round trip **79.5 ms** (server processing 78.0 ms)
 
 Request:
 
@@ -461,7 +461,7 @@ Response:
   "turn": 1
 }
 ```
-**POST /ask** → HTTP 200, client round trip **51.9 ms** (server processing 50.2 ms)
+**POST /ask** → HTTP 200, client round trip **46.4 ms** (server processing 44.8 ms)
 
 Request:
 
@@ -542,7 +542,7 @@ Response:
   "turn": 2
 }
 ```
-**POST /ask** → HTTP 200, client round trip **54.0 ms** (server processing 52.0 ms)
+**POST /ask** → HTTP 200, client round trip **56.9 ms** (server processing 55.2 ms)
 
 Request:
 
@@ -593,7 +593,7 @@ Response:
   "turn": 3
 }
 ```
-**POST /ask** → HTTP 200, client round trip **24.0 ms** (server processing 22.1 ms)
+**POST /ask** → HTTP 200, client round trip **28.3 ms** (server processing 26.7 ms)
 
 Request:
 
@@ -616,7 +616,7 @@ Response:
   "turn": 1
 }
 ```
-**POST /ask** → HTTP 422, client round trip **2.3 ms** (server processing 0.7 ms)
+**POST /ask** → HTTP 422, client round trip **2.1 ms** (server processing 0.5 ms)
 
 Request:
 
@@ -664,12 +664,12 @@ Measured in-process on the same machine (model and lookup tables already loaded)
 
 | mode | orders | total time (s) | per order (ms) |
 |---|---|---|---|
-| real-time: predict_one | 100 | 1.641 | 16.409 |
-| batch: predict_batch (whole file, incl. CSV read/write) | 4000 | 0.040 | 0.010 |
+| real-time: predict_one | 100 | 1.573 | 15.729 |
+| batch: predict_batch (whole file, incl. CSV read/write) | 4000 | 0.053 | 0.013 |
 
-* Average `predict_one` time over 100 calls: **16.41 ms** per order.
-* One `predict_batch` call over all **4,000** orders: **0.040 s** in total, **0.0101 ms** per order,
-  about 1631 times cheaper per order. It wrote `data/processed/risk_scores.csv`
+* Average `predict_one` time over 100 calls: **15.73 ms** per order.
+* One `predict_batch` call over all **4,000** orders: **0.053 s** in total, **0.0133 ms** per order,
+  about 1180 times cheaper per order. It wrote `data/processed/risk_scores.csv`
   and flagged 531 orders at `RISK_THRESHOLD`.
 * Agreement on 20 random orders: largest |batch in-memory − predict_one| = **0.0e+00** (required ≤ 1e-9);
   largest |re-read CSV − predict_one| = **4.6e-13** (required ≤ 1e-6). For the first 100 orders the
