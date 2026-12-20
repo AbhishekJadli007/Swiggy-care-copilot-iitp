@@ -5,3 +5,12 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 .pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
