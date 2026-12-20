@@ -29,7 +29,7 @@ The embedding of such a chunk is an average of two topics, which also weakens re
 * Section matrix: 12 x 384; fixed matrix: 15 x 384 (both asserted to have 384 columns).
 * `cosine_sim(a, b) = a·b / (‖a‖ ‖b‖)` is implemented with NumPy dot products. Checked against
   `sklearn.metrics.pairwise.cosine_similarity` on **30 random vector pairs**:
-  largest absolute difference **1.110e-16** (tolerance 1e-6).
+  largest absolute difference **2.220e-16** (tolerance 1e-6).
 
 ## 3. Store and retrieval
 

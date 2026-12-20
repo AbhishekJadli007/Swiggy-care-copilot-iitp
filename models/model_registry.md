@@ -5,8 +5,8 @@ Written by `python -m src.train`. Test metrics are on the 20 percent stratified 
 
 | version | file | training data | model type | key hyperparameters | test ROC AUC | test F1 @0.5 | test F1 @RISK_THRESHOLD | date |
 |---|---|---|---|---|---|---|---|---|
-| v1 | models/model_v1.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | Logistic regression (untuned baseline) | StandardScaler + LogisticRegression(solver=lbfgs, default L2 strength, max_iter=20000) | 0.7934 | 0.3429 | 0.3913 | 2026-12-19 |
-| v2 | models/model_v2.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | XGBoost (RandomizedSearchCV) (champion) | n_estimators=200, max_depth=2, learning_rate=0.05, subsample=1.0, colsample_bytree=0.9, min_child_weight=1, reg_lambda=10.0 | 0.7906 | 0.3301 | 0.4124 | 2026-12-19 |
+| v1 | models/model_v1.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | Logistic regression (untuned baseline) | StandardScaler + LogisticRegression(solver=lbfgs, default L2 strength, max_iter=20000) | 0.7934 | 0.3429 | 0.3913 | 2026-12-20 |
+| v2 | models/model_v2.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | XGBoost (RandomizedSearchCV) (champion) | n_estimators=200, max_depth=2, learning_rate=0.05, subsample=1.0, colsample_bytree=0.9, min_child_weight=1, reg_lambda=10.0 | 0.7914 | 0.3462 | 0.4103 | 2026-12-20 |
 
 Other serialized artefacts:
 

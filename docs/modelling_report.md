@@ -76,12 +76,12 @@ training part only, with `return_train_score=True` to measure the train-vs-CV ga
 | model | precision | recall | f1 | roc_auc | cv_roc_auc_mean | cv_roc_auc_std | train_roc_auc_in_cv | gap_train_minus_cv |
 |---|---|---|---|---|---|---|---|---|
 | Logistic regression | 0.9000 | 0.2118 | 0.3429 | 0.7934 | 0.7675 | 0.0291 | 0.7957 | 0.0283 |
-| Random forest | 0.8889 | 0.1882 | 0.3107 | 0.7246 | 0.7352 | 0.0089 | 1 | 0.2648 |
-| XGBoost | 0.7200 | 0.2118 | 0.3273 | 0.7266 | 0.7432 | 0.0092 | 0.9953 | 0.2522 |
+| Random forest | 0.8889 | 0.1882 | 0.3107 | 0.7231 | 0.7351 | 0.0093 | 1 | 0.2649 |
+| XGBoost | 0.7407 | 0.2353 | 0.3571 | 0.7423 | 0.7396 | 0.0100 | 0.9952 | 0.2557 |
 
 * **Logistic regression**: training ROC AUC 0.7957 vs CV 0.7675, gap 0.0283, a small gap: no meaningful overfitting.
-* **Random forest**: training ROC AUC 1.0000 vs CV 0.7352, gap 0.2648, a large gap: the model memorises the training folds (strong overfitting).
-* **XGBoost**: training ROC AUC 0.9953 vs CV 0.7432, gap 0.2522, a large gap: the model memorises the training folds (strong overfitting).
+* **Random forest**: training ROC AUC 1.0000 vs CV 0.7351, gap 0.2649, a large gap: the model memorises the training folds (strong overfitting).
+* **XGBoost**: training ROC AUC 0.9952 vs CV 0.7396, gap 0.2557, a large gap: the model memorises the training folds (strong overfitting).
 
 All three models are stable across folds (standard deviation of CV ROC AUC shown above). At the default 0.5 threshold
 the tree models flag very few orders, so their recall and F1 look poor even though their ranking (ROC AUC) is fine;
@@ -105,18 +105,18 @@ Best parameters:
 
 | model | candidates evaluated | fits (x5 folds) | cv average_precision | cv std | test precision | test recall | test f1 | test roc_auc | test pr_auc |
 |---|---|---|---|---|---|---|---|---|---|
-| Random forest (GridSearchCV) | 18 | 90 | 0.4076 | 0.0461 | 1 | 0.1765 | 0.3000 | 0.7895 | 0.4725 |
-| XGBoost (RandomizedSearchCV) | 30 | 150 | 0.4110 | 0.0498 | 0.9444 | 0.2000 | 0.3301 | 0.7906 | 0.4767 |
+| Random forest (GridSearchCV) | 18 | 90 | 0.4078 | 0.0462 | 1 | 0.1765 | 0.3000 | 0.7895 | 0.4725 |
+| XGBoost (RandomizedSearchCV) | 30 | 150 | 0.4115 | 0.0476 | 0.9474 | 0.2118 | 0.3462 | 0.7914 | 0.4774 |
 
 Cross-validated `average_precision` of every candidate (training part only), used to choose the champion:
 
 | candidate | cv average_precision |
 |---|---|
 | Logistic regression (untuned) | 0.4131 |
-| XGBoost (RandomizedSearchCV) | 0.4110 |
-| Random forest (GridSearchCV) | 0.4076 |
-| Random forest (untuned) | 0.3839 |
-| XGBoost (untuned) | 0.3744 |
+| XGBoost (RandomizedSearchCV) | 0.4115 |
+| Random forest (GridSearchCV) | 0.4078 |
+| Random forest (untuned) | 0.3833 |
+| XGBoost (untuned) | 0.3699 |
 
 **Champion: XGBoost (RandomizedSearchCV)**, chosen because it has the higher cross-validated average_precision of the two tuned models; test
 scores played no part in the choice. Honest note: the untuned logistic regression has a CV average_precision of
@@ -133,12 +133,12 @@ refunded) and each false negative costs **INR 120** (a refund that was not preve
 
 | threshold | TP | FP | FN | TN | precision | recall | f1 | FP cost (INR) | FN cost (INR) | total cost (INR) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0.2000 | 40 | 69 | 45 | 646 | 0.3670 | 0.4706 | 0.4124 | 1035 | 5400 | 6435 |
+| 0.2000 | 40 | 70 | 45 | 645 | 0.3636 | 0.4706 | 0.4103 | 1050 | 5400 | 6450 |
 | 0.3000 | 28 | 20 | 57 | 695 | 0.5833 | 0.3294 | 0.4211 | 300 | 6840 | 7140 |
 | 0.4000 | 22 | 6 | 63 | 709 | 0.7857 | 0.2588 | 0.3894 | 90 | 7560 | 7650 |
-| 0.5000 | 17 | 1 | 68 | 714 | 0.9444 | 0.2000 | 0.3301 | 15 | 8160 | 8175 |
+| 0.5000 | 18 | 1 | 67 | 714 | 0.9474 | 0.2118 | 0.3462 | 15 | 8040 | 8055 |
 
-**Cheapest threshold: 0.2** (total INR 6,435), recorded as `RISK_THRESHOLD = 0.2`
+**Cheapest threshold: 0.2** (total INR 6,450), recorded as `RISK_THRESHOLD = 0.2`
 in `src/predict.py`. Because a missed refund costs 8 times a wasted check, the cost favours low thresholds and high recall.
 The cost is still falling at the lowest threshold in the grid, so a value below 0.2 might be cheaper still; the brief
 fixes the grid at 0.2-0.5, so 0.2 is used.
@@ -174,32 +174,32 @@ coefficients (sorted by |L1|):
 | cuisine_category_Chinese | 0.0487 | 0.0132 |
 | cuisine_category_Desserts | -0.0448 | -0.0060 |
 | segment_Premium Spenders | 0.0263 | 0.0005 |
-| order_value_inr | -0.0642 | 0 |
-| delivery_distance_km | -0.0888 | 0 |
-| customer_tenure_days | -0.0750 | 0 |
-| customer_age | 0.0160 | 0 |
-| actual_delivery_min | 0.4364 | 0 |
-| promised_eta_min | -0.1234 | 0 |
-| delay_ratio | 0.0995 | 0 |
-| is_weekend | -0.0512 | 0 |
-| order_dayofweek | 0.0307 | 0 |
-| is_high_value_order | -0.0527 | 0 |
-| value_per_item | -0.0113 | 0 |
-| membership_level_code | 0.0356 | 0 |
-| city_tier_Metro | 0.0074 | 0 |
-| city_tier_Tier-2 | -0.0074 | 0 |
 | order_month | 0.0360 | 0 |
-| cuisine_category_North Indian | 0.0156 | 0 |
-| payment_mode_Card | 0.0554 | 0 |
-| cuisine_category_South Indian | -0.0330 | 0 |
+| payment_mode_Cash on Delivery | 0.0539 | 0 |
+| order_value_inr | -0.0642 | 0 |
+| distance_band_4-6 km | -0.0204 | 0 |
+| distance_band_2-4 km | -0.0474 | 0 |
+| delivery_distance_km | -0.0888 | 0 |
+| segment_New Occasional | -0.0898 | 0 |
+| segment_Loyal Regulars | 0.0493 | 0 |
 | weather_Rain | -0.0076 | 0 |
 | weather_Clear | 0.0076 | 0 |
 | payment_mode_Wallet | 0.0301 | 0 |
-| payment_mode_Cash on Delivery | 0.0539 | 0 |
-| segment_Loyal Regulars | 0.0493 | 0 |
-| segment_New Occasional | -0.0898 | 0 |
-| distance_band_4-6 km | -0.0204 | 0 |
-| distance_band_2-4 km | -0.0474 | 0 |
+| promised_eta_min | -0.1234 | 0 |
+| cuisine_category_South Indian | -0.0330 | 0 |
+| payment_mode_Card | 0.0554 | 0 |
+| order_dayofweek | 0.0307 | 0 |
+| cuisine_category_North Indian | 0.0156 | 0 |
+| actual_delivery_min | 0.4364 | 0 |
+| customer_age | 0.0160 | 0 |
+| customer_tenure_days | -0.0750 | 0 |
+| city_tier_Metro | 0.0074 | 0 |
+| membership_level_code | 0.0356 | 0 |
+| value_per_item | -0.0113 | 0 |
+| delay_ratio | 0.0995 | 0 |
+| is_high_value_order | -0.0527 | 0 |
+| is_weekend | -0.0512 | 0 |
+| city_tier_Tier-2 | -0.0074 | 0 |
 
 **Random forest out-of-bag score: 0.9050** (OOB accuracy; compare with the 0.8938
 always-no-refund accuracy).
@@ -209,36 +209,36 @@ Ten most important features of the untuned random forest, with permutation impor
 
 | feature | impurity importance | permutation ΔROC AUC (mean) | permutation std |
 |---|---|---|---|
-| delay_ratio | 0.1042 | 0.0283 | 0.0176 |
-| delay_min | 0.1027 | 0.0227 | 0.0169 |
-| actual_delivery_min | 0.0883 | 0.0047 | 0.0117 |
-| value_per_item | 0.0560 | -0.0049 | 0.0097 |
-| avg_order_value_inr | 0.0543 | 0.0003 | 0.0075 |
-| customer_tenure_days | 0.0513 | 0.0061 | 0.0043 |
-| restaurant_rating | 0.0512 | 0.0195 | 0.0094 |
-| order_value_inr | 0.0510 | -0.0057 | 0.0094 |
-| delivery_distance_km | 0.0483 | -0.0109 | 0.0073 |
-| promised_eta_min | 0.0453 | -0.0084 | 0.0091 |
+| delay_ratio | 0.1043 | 0.0283 | 0.0175 |
+| delay_min | 0.1028 | 0.0224 | 0.0166 |
+| actual_delivery_min | 0.0879 | 0.0029 | 0.0119 |
+| value_per_item | 0.0559 | -0.0038 | 0.0096 |
+| avg_order_value_inr | 0.0540 | 0.0010 | 0.0076 |
+| restaurant_rating | 0.0514 | 0.0198 | 0.0096 |
+| order_value_inr | 0.0512 | -0.0076 | 0.0095 |
+| customer_tenure_days | 0.0511 | 0.0044 | 0.0037 |
+| delivery_distance_km | 0.0481 | -0.0114 | 0.0075 |
+| promised_eta_min | 0.0455 | -0.0093 | 0.0091 |
 
 The top impurity features (`delay_ratio`, `delay_min`, `actual_delivery_min`) are delay measures, and `restaurant_rating`
 is also in the top ten, which makes business sense: late food and poor restaurants are what customers ask refunds for.
 Impurity importance also gives high scores to continuous columns with many possible split points (order value,
 distance, promised ETA), even when they carry no refund signal. Permutation importance shows which of the
 ten carry **no real signal** (mean drop in ROC AUC not larger than two standard deviations):
-`delay_ratio`, `delay_min`, `actual_delivery_min`, `value_per_item`, `avg_order_value_inr`, `customer_tenure_days`, `order_value_inr`, `delivery_distance_km`, `promised_eta_min`.
+`delay_ratio`, `delay_min`, `actual_delivery_min`, `value_per_item`, `avg_order_value_inr`, `order_value_inr`, `customer_tenure_days`, `delivery_distance_km`, `promised_eta_min`.
 
 ## 8. Fairness check (champion at RISK_THRESHOLD = 0.2, test set)
 
 | group | test orders | actual refunds | predicted risky | share predicted risky | recall (TPR) | precision | FPR |
 |---|---|---|---|---|---|---|---|
 | Metro | 634 | 67 | 77 | 0.1215 | 0.4478 | 0.3896 | 0.0829 |
-| Tier-2 | 166 | 18 | 32 | 0.1928 | 0.5556 | 0.3125 | 0.1486 |
-| absolute gap | – | – | – | 0.0713 | 0.1078 | 0.0771 | 0.0658 |
+| Tier-2 | 166 | 18 | 33 | 0.1988 | 0.5556 | 0.3030 | 0.1554 |
+| absolute gap | – | – | – | 0.0773 | 0.1078 | 0.0866 | 0.0725 |
 
-* **Demographic parity**: Tier-2 orders are flagged more often (gap 0.071). This is acceptable
+* **Demographic parity**: Tier-2 orders are flagged more often (gap 0.077). This is acceptable
   because the underlying refund rate is genuinely higher in Tier-2 (longer delays); equal flag rates would mean
   ignoring real risk.
-* **Equalized odds**: recall gap 0.108, precision gap 0.077, false-positive-rate gap 0.066.
+* **Equalized odds**: recall gap 0.108, precision gap 0.087, false-positive-rate gap 0.073.
   The recall gap is 1.9 Tier-2 refunds' worth, i.e. about 2 orders,
   so it is within sampling noise. Tier-2 customers get the *higher* recall, which is the
   direction of the gap. We accept the precision gap (under 0.10). We accept the recall gap provisionally because of the
@@ -257,5 +257,5 @@ saved with joblib and loaded by `src.predict.load_model("v1" | "v2")`. See `mode
 
 | version | file | training data | model type | key hyperparameters | test ROC AUC | test F1 @0.5 | test F1 @RISK_THRESHOLD | date |
 |---|---|---|---|---|---|---|---|---|
-| v1 | models/model_v1.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | Logistic regression (untuned baseline) | StandardScaler + LogisticRegression(solver=lbfgs, default L2 strength, max_iter=20000) | 0.7934 | 0.3429 | 0.3913 | 2026-12-19 |
-| v2 | models/model_v2.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | XGBoost (RandomizedSearchCV) (champion) | n_estimators=200, max_depth=2, learning_rate=0.05, subsample=1.0, colsample_bytree=0.9, min_child_weight=1, reg_lambda=10.0 | 0.7906 | 0.3301 | 0.4124 | 2026-12-19 |
+| v1 | models/model_v1.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | Logistic regression (untuned baseline) | StandardScaler + LogisticRegression(solver=lbfgs, default L2 strength, max_iter=20000) | 0.7934 | 0.3429 | 0.3913 | 2026-12-20 |
+| v2 | models/model_v2.pkl | data/processed/orders_model.csv (80% stratified train, random_state=42) | XGBoost (RandomizedSearchCV) (champion) | n_estimators=200, max_depth=2, learning_rate=0.05, subsample=1.0, colsample_bytree=0.9, min_child_weight=1, reg_lambda=10.0 | 0.7914 | 0.3462 | 0.4103 | 2026-12-20 |
